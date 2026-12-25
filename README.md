@@ -1,9 +1,3 @@
-[![Make.fun Competition](https://make.fun/badge/desk-sharpe-climb-20261224.svg)](https://make.fun/bounty/desk-sharpe-climb-20261224)
-[![Rank](https://make.fun/badge/desk-sharpe-climb-20261224/asepdendi1733-bit/sharpe-climb/rank.svg)](https://make.fun/bounty/desk-sharpe-climb-20261224)
-[![Reward](https://make.fun/badge/desk-sharpe-climb-20261224/asepdendi1733-bit/sharpe-climb/reward.svg)](https://make.fun/bounty/desk-sharpe-climb-20261224)
-
-[Bounty Page](https://make.fun/bounty/desk-sharpe-climb-20261224)
-
 # sharpe-climb: one trading strategy, better one pull request at a time
 
 An open effort to improve one shared trading strategy, `strategy/`. It trades eight symbols on hourly bars: cbBTC,
@@ -89,3 +83,23 @@ name one, through the same engine and test the check uses:
 git worktree add ../head main                  # the current head, beside your branch
 node tools/backtest.mjs --head ../head/strategy
 node tools/backtest.mjs --head ../head/strategy --json
+```
+
+It prints both arms' Sharpe ratios (over all samples, and per sample), exposure, turnover and costs, the paired test
+(Δ̂, SE, ρ, the margin and t against the critical value at 31 degrees of freedom, and the check's own, 4.25), the cost
+check and the peek signature the check's tripwire reads.
+
+All of it is **in-sample**. The samples come from a public prior with public seeds; the check's paths come from a
+hidden prior with seeds nobody can compute, so fitting the samples buys nothing. A change that helps across many
+samples, for a reason that holds across the market's regimes, is the kind that clears the bar there.
+
+## Files
+
+- `strategy/`: the strategy, the seeded PRNG (`prng.js`) and the universe's symbols (`universe.js`).
+- `tools/engine.mjs`: the market model, the figures and the paired test, shared with the check.
+- `tools/backtest.mjs`: the in-sample backtester.
+- `tools/run.mjs`, `tools/host.mjs`, `tools/synthetic.mjs`, `tools/verify.mjs`, `tools/verify-tree.mjs`, `tools/gate/`:
+  the check itself, as the desk runs it.
+- `data/samples/`: the public sample paths.
+- `DESIGN.md`: the contract.
+- `NOTICE.md`: where the data comes from.
